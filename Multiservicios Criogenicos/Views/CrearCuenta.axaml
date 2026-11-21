@@ -26,6 +26,7 @@
                      Height="35"
                      PlaceholderText="ej: juan perez"
                      BorderBrush="LightGray"
+                     BorderThickness="1.5"
                      Margin="0,5,0,0"
                      CornerRadius="20"
                      HorizontalAlignment="Left"/>
@@ -78,7 +79,7 @@
                       SelectedItem="{Binding SelectedRank}"
                       Width="250"
                       Height="35"
-                      HorizontalAlignment="Stretch"
+                      HorizontalAlignment="Left"
                       Margin="0,5,0,0"
                       CornerRadius="20"
                       />
@@ -87,12 +88,11 @@
             <Button Content="registrarse"
                     Command="{Binding RegisterCommand}"
                     Width="250"
-                    Height="35"
                     HorizontalAlignment="Center"
                     HorizontalContentAlignment="Center"
-                    Margin="0,20,0,0"
+                    Margin="0,20,0,20"
                     Padding="10"
-                    Foreground="White"
+                    Background="#2AA6BF"
                     CornerRadius="20"/>
 
                 <StackPanel  HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,10">
