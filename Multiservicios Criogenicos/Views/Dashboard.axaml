@@ -120,6 +120,7 @@
                            TextWrapping="Wrap"
                            MaxWidth="390"/>
                 <Button Content="Generar cotización"
+                        Command="{Binding OpenQuotationCommand}"
                         Width="205"
                         Height="44"
                         HorizontalAlignment="Left"

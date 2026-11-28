@@ -23,9 +23,20 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     public partial bool IsDashboardVisible { get; set; }
 
+    [ObservableProperty]
+    public partial bool IsQuotationFormVisible { get; set; }
+
     public RegisterViewModel Registration { get; } = new();
 
     public DashboardViewModel Dashboard { get; } = new();
+
+    public QuotationFormViewModel QuotationForm { get; } = new();
+
+    public MainViewModel()
+    {
+        Dashboard.OpenQuotationRequested += ShowQuotationForm;
+        QuotationForm.ReturnToDashboardRequested += ShowDashboard;
+    }
 
     [RelayCommand]
     private void ShowRegistration()
@@ -48,6 +59,18 @@ public partial class MainViewModel : ViewModelBase
     {
         IsRegistrationVisible = false;
         IsAuthenticationVisible = false;
+        IsDashboardVisible = true;
+    }
+
+    private void ShowQuotationForm()
+    {
+        IsDashboardVisible = false;
+        IsQuotationFormVisible = true;
+    }
+
+    private void ShowDashboard()
+    {
+        IsQuotationFormVisible = false;
         IsDashboardVisible = true;
     }
 }

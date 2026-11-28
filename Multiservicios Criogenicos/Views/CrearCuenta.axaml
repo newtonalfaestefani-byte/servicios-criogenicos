@@ -13,25 +13,25 @@
   
   <!--crear_usuario-->
     <ScrollViewer Background="White">
-        <StackPanel  Margin="30, 25" MaxWidth="400">
+        <StackPanel Margin="30, 25" MaxWidth="400" HorizontalAlignment="Center">
 
             <!--titulo-->
-            <TextBlock Text="crear cuenta" FontSize="24" FontWeight="Bold"
+            <TextBlock Text="Crea tu Cuenta" FontSize="24" FontWeight="Bold"
                         HorizontalAlignment="Center" Margin="0,0,0,30"/>
 
             <!--nombre completo-->
-            <TextBlock Text="nombre completo" FontSize="15"/>
+            <TextBlock Text="Nombre Completo" FontSize="15"/>
             <TextBox Text="{Binding FullName}"
                      Width="250"
                      Height="35"
-                     PlaceholderText="ej: juan perez"
+                     PlaceholderText="ej: Juan Perez"
                      BorderBrush="LightGray"
                      Margin="0,5,0,0"
                      CornerRadius="20"
                      HorizontalAlignment="Left"/>
 
             <!--Email-->
-            <TextBlock Text="Correo electronico" 
+            <TextBlock Text="Correo Electronico" 
                         Margin="0,20,0,0" FontSize="15"/>
             <TextBox Text="{Binding Email}"
                       Width="250"
@@ -44,12 +44,12 @@
                       HorizontalAlignment="Left"/>
 
             <!--contraseña-->
-            <TextBlock Text="escribe contraseña" Margin="0,20,0,0"
+            <TextBlock Text="Escribe Contraseña" Margin="0,20,0,0"
                         FontSize="15"/>
             <TextBox Text="{Binding Password}"
                      Width="250"
                      Height="35"
-                     PlaceholderText="escribe tu contraseña"
+                     PlaceholderText="Escribe tu Contraseña"
                      BorderBrush="LightGray"
                      BorderThickness="1.5"
                      Margin="0,5,0,0"
@@ -58,12 +58,12 @@
                      HorizontalAlignment="Left"/>
 
             <!--confirmar contraseña-->
-            <TextBlock Text="confirmar contraseña" Margin="0,20,0,0"
+            <TextBlock Text="Confirmar Contraseña" Margin="0,20,0,0"
                         FontSize="15"/>
             <TextBox Text="{Binding ConfirmPassword}"
                      Width="250"
                      Height="35"
-                     PlaceholderText="repite la contraseña"
+                     PlaceholderText="Repite la Contraseña"
                      BorderBrush="LightGray"
                      BorderThickness="1.5"
                      Margin="0,5,0,0"
@@ -72,7 +72,7 @@
                      HorizontalAlignment="Left"/>
 
             <!--rango-->
-            <TextBlock Text="rango" FontSize="15" 
+            <TextBlock Text="Rango" FontSize="15" 
                         Margin="0,20,0,0"/>
             <ComboBox ItemsSource="{Binding Ranks}"
                       SelectedItem="{Binding SelectedRank}"
@@ -84,7 +84,7 @@
                       />
 
             <!--boton de registrarse-->
-            <Button Content="registrarse"
+            <Button Content="Registrarse"
                     Command="{Binding RegisterCommand}"
                     Width="250"
                     Height="35"

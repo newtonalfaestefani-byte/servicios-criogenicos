@@ -147,6 +147,10 @@
       <Grid IsVisible="{Binding IsDashboardVisible}">
         <views:Dashboard DataContext="{Binding Dashboard}"/>
       </Grid>
+
+      <Grid IsVisible="{Binding IsQuotationFormVisible}">
+        <views:Form DataContext="{Binding QuotationForm}"/>
+      </Grid>
     </Grid>
 
 </Window>

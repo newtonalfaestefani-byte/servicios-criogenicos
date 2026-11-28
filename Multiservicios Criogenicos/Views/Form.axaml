@@ -1,0 +1,193 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Multiservicios_Criogenicos.ViewModels"
+             x:Class="Multiservicios_Criogenicos.Views.Form"
+             x:DataType="vm:QuotationFormViewModel"
+             x:CompileBindings="True">
+  <Grid RowDefinitions="Auto,*" Background="#F3F6FB">
+    <Border Grid.Row="0" Background="White" BorderBrush="#E5EAF2" BorderThickness="0,0,0,1">
+      <Grid ColumnDefinitions="*,Auto" Margin="30,16">
+        <StackPanel Spacing="4">
+          <Button Content="← Volver al panel"
+                  Command="{Binding ReturnToDashboardCommand}"
+                  HorizontalAlignment="Left"
+                  Background="Transparent"
+                  Foreground="#4268E8"
+                  Padding="0,4"/>
+          <TextBlock Text="Nueva cotización"
+                     Foreground="#1B2F4D"
+                     FontSize="24"
+                     FontWeight="Bold"/>
+          <TextBlock Text="Completa los datos siguiendo el formato de la empresa."
+                     Foreground="#718096"
+                     FontSize="13"/>
+        </StackPanel>
+        <Button Grid.Column="1"
+                Content="Exportar a PDF"
+                Width="155"
+                Height="42"
+                VerticalAlignment="Center"
+                Background="#4268E8"
+                Foreground="White"
+                FontSize="13"
+                FontWeight="SemiBold"
+                CornerRadius="9"
+                BorderThickness="0"/>
+      </Grid>
+    </Border>
+
+    <ScrollViewer Grid.Row="1">
+      <StackPanel Margin="30,24" Spacing="18" MaxWidth="900" HorizontalAlignment="Center">
+        <Border Background="White"
+                BorderBrush="#E5EAF2"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="22">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="4">
+              <TextBlock Text="MULTISERVICIOS CRIOGÉNICOS METAL, C.A."
+                         Foreground="#1B3154"
+                         FontSize="17"
+                         FontWeight="Bold"/>
+              <TextBlock Text="RIF: J.-50256594-9"
+                         Foreground="#405571"
+                         FontSize="12"
+                         FontWeight="SemiBold"/>
+              <TextBlock Text="Calle Ruiz Pineda, Casa Nro. 08. Sector Primitivo de Jesús, Zuata, Aragua, Zona Postal 2127"
+                         Foreground="#718096"
+                         FontSize="12"
+                         TextWrapping="Wrap"
+                         MaxWidth="600"/>
+              <TextBlock Text="0412-4771676 / 0416-9533296"
+                         Foreground="#718096"
+                         FontSize="12"/>
+            </StackPanel>
+            <Border Grid.Column="1"
+                    Width="76"
+                    Height="76"
+                    CornerRadius="14"
+                    Background="#F1F4F9"
+                    Padding="8"
+                    VerticalAlignment="Center">
+              <Image Source="/Assets/mulcriomet-logo.png" Stretch="Uniform"/>
+            </Border>
+          </Grid>
+        </Border>
+
+        <Border Background="White"
+                BorderBrush="#E5EAF2"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="22">
+          <StackPanel Spacing="16">
+            <StackPanel Spacing="5">
+              <TextBlock Text="COTIZACIÓN"
+                         Foreground="#4268E8"
+                         FontSize="11"
+                         FontWeight="Bold"
+                         LetterSpacing="1"/>
+              <TextBox Text="{Binding ProjectTitle}"
+                       PlaceholderText="Título o trabajo a cotizar"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       MinHeight="44"
+                       TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Empresa solicitante" Foreground="#405571" FontSize="12" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding ClientName}"
+                         PlaceholderText="Nombre del cliente"
+                         MinHeight="40"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="6">
+                <TextBlock Text="Fecha" Foreground="#405571" FontSize="12" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding QuoteDate}" PlaceholderText="DD/MM/AAAA" MinHeight="40"/>
+              </StackPanel>
+              <StackPanel Grid.Column="2" Spacing="6">
+                <TextBlock Text="Tiempo estimado de ejecución" Foreground="#405571" FontSize="12" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding EstimatedDuration}" PlaceholderText="Ej.: 3 días" MinHeight="40"/>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <Border Background="White"
+                BorderBrush="#E5EAF2"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="22">
+          <StackPanel Spacing="12">
+            <TextBlock Text="SUMINISTRO DE MATERIALES Y TRABAJOS"
+                       Foreground="#1B2F4D"
+                       FontSize="16"
+                       FontWeight="Bold"/>
+            <TextBox Text="{Binding MaterialsAndWork}"
+                     PlaceholderText="Escribe los materiales, suministros y trabajos a realizar. Puedes separar cada concepto en una línea."
+                     MinHeight="190"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalContentAlignment="Top"/>
+            <Border Height="1" Background="#E5EAF2" Margin="0,2"/>
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="MONTO TOTAL"
+                         Foreground="#1B2F4D"
+                         FontSize="13"
+                         FontWeight="Bold"
+                         VerticalAlignment="Center"/>
+              <TextBox Grid.Column="1"
+                       Text="{Binding TotalAmount}"
+                       Width="180"
+                       MinHeight="42"
+                       PlaceholderText="$ 0,00"
+                       HorizontalContentAlignment="Right"
+                       FontSize="16"
+                       FontWeight="Bold"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="18">
+          <Border Background="White"
+                  BorderBrush="#E5EAF2"
+                  BorderThickness="1"
+                  CornerRadius="14"
+                  Padding="20">
+            <StackPanel Spacing="9">
+              <TextBlock Text="NOTA"
+                         Foreground="#1B2F4D"
+                         FontSize="13"
+                         FontWeight="Bold"/>
+              <TextBox Text="{Binding Note}"
+                       PlaceholderText="Condiciones y alcance del servicio"
+                       MinHeight="160"
+                       AcceptsReturn="True"
+                       TextWrapping="Wrap"
+                       VerticalContentAlignment="Top"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="1"
+                  Background="White"
+                  BorderBrush="#E5EAF2"
+                  BorderThickness="1"
+                  CornerRadius="14"
+                  Padding="20">
+            <StackPanel Spacing="9">
+              <TextBlock Text="ATENCIÓN"
+                         Foreground="#1B2F4D"
+                         FontSize="13"
+                         FontWeight="Bold"/>
+              <TextBox Text="{Binding Attention}"
+                       PlaceholderText="Texto dirigido al cliente"
+                       MinHeight="160"
+                       AcceptsReturn="True"
+                       TextWrapping="Wrap"
+                       VerticalContentAlignment="Top"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>
