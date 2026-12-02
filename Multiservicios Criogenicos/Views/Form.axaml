@@ -23,6 +23,8 @@
                      FontSize="13"/>
         </StackPanel>
         <Button Grid.Column="1"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
                 Content="Exportar a PDF"
                 Width="155"
                 Height="42"

@@ -21,11 +21,15 @@
     <Grid>
       <Grid ColumnDefinitions="*,*"
             IsVisible="{Binding IsAuthenticationVisible}">
+
+        <!--Columna Izquierda-->
         <Border Grid.Column="0">
             <Image Source="/Assets/fondologin.png" Stretch="UniformToFill" />
         </Border>
-        <Border Grid.Column="1" Background="White">
-            <Grid RowDefinitions="Auto,*">
+
+        <!--Columna Derecha-->
+        <Border Grid.Column="1" Background="White"> <!--con Background Color de Fondo de la Columna Derecha-->
+            <Grid RowDefinitions="Auto,*"> <!--Aca se definen dos filas dentro de la columna derecha, una para el contenido y una para el pie de la columna-->
                 <Grid Grid.RowSpan="2"
                       RowDefinitions="*,Auto"
                       IsVisible="{Binding IsLoginVisible}">

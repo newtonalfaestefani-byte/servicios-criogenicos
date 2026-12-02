@@ -174,25 +174,6 @@
                   BorderThickness="1"
                   CornerRadius="16"
                   Padding="22">
-            <Grid ColumnDefinitions="48,*" ColumnSpacing="14">
-              <Border Width="42" Height="42" CornerRadius="12" Background="#EEF2FF">
-                <TextBlock Text="+"
-                           Foreground="#4268E8"
-                           FontSize="24"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"/>
-              </Border>
-              <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
-                <TextBlock Text="Un buen comienzo"
-                           Foreground="#203451"
-                           FontSize="14"
-                           FontWeight="SemiBold"/>
-                <TextBlock Text="Este panel podrá crecer con nuevas herramientas y opciones según las necesidades de cada rol."
-                           Foreground="#718096"
-                           FontSize="12"
-                           TextWrapping="Wrap"/>
-              </StackPanel>
-            </Grid>
           </Border>
         </StackPanel>
       </ScrollViewer>

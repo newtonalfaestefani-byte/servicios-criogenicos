@@ -72,7 +72,7 @@
                      HorizontalAlignment="Left"/>
 
             <!--rango-->
-            <TextBlock Text="Rango" FontSize="15" 
+            <TextBlock Text="Cargo" FontSize="15" 
                         Margin="0,20,0,0"/>
             <ComboBox ItemsSource="{Binding Ranks}"
                       SelectedItem="{Binding SelectedRank}"

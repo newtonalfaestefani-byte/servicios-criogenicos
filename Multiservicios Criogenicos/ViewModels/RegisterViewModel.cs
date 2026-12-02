@@ -20,12 +20,12 @@ private string _confirmPassword = "";
 
 public ObservableCollection<string> Ranks { get; } = new()
 {
-    "Usuario",
+    "Ejecutivo",
     "Administrador",
 };
 
 [ObservableProperty]
-private string _selectedRank = "Usuario";
+private string _selectedRank = "Ejecutivo";
 
 [RelayCommand]
 private void Register()
