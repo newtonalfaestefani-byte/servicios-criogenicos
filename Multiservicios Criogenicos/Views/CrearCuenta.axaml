@@ -1,115 +1,127 @@
-<UserControl
-        xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:Multiservicios_Criogenicos.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="Multiservicios_Criogenicos.Views.CrearCuenta"
-        x:DataType="vm:RegisterViewModel"
-        x:CompileBindings="True"
-        >
- 
-  
-  <!--crear_usuario-->
-    <ScrollViewer Background="White">
-        <StackPanel Margin="30, 25" MaxWidth="400" HorizontalAlignment="Center">
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Multiservicios_Criogenicos.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Multiservicios_Criogenicos.Views.CrearCuenta"
+             x:DataType="vm:RegisterViewModel"
+             x:CompileBindings="True">
 
-            <!--titulo-->
-            <TextBlock Text="Crea tu Cuenta" FontSize="24" FontWeight="Bold"
-                        HorizontalAlignment="Center" Margin="0,0,0,30"/>
+  <!-- Formulario para registrar una cuenta nueva -->
+  <Grid Background="White">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+      <Border MaxWidth="480"
+              Margin="20"
+              Padding="24"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Background="White"
+              BorderBrush="#E5EAF2"
+              BorderThickness="1"
+              CornerRadius="16">
+        <StackPanel Spacing="12">
+          <StackPanel Spacing="4" Margin="0,0,0,4">
+            <TextBlock Text="Crea tu cuenta"
+                       HorizontalAlignment="Center"
+                       FontSize="30"
+                       FontWeight="Bold"
+                       Foreground="#162442"/>
+            <TextBlock Text="Completa tus datos para registrarte"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       FontSize="14"
+                       Foreground="#162442"
+                       TextWrapping="Wrap"/>
+          </StackPanel>
 
-            <!--nombre completo-->
-            <TextBlock Text="Nombre Completo" FontSize="15"/>
-            <TextBox Text="{Binding FullName}"
-                     Width="250"
-                     Height="35"
-                     PlaceholderText="ej: Juan Perez"
-                     BorderBrush="LightGray"
-                     Margin="0,5,0,0"
-                     CornerRadius="20"
-                     HorizontalAlignment="Left"/>
+          <!-- Nombre y cargo van juntos para aprovechar el espacio -->
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <StackPanel Grid.Column="0" Spacing="4">
+              <TextBlock Text="Nombre completo" FontSize="13" Foreground="#405571"/>
+              <TextBox Text="{Binding FullName}"
+                       Height="42"
+                       PlaceholderText="Ej.: Juan Pérez"
+                       BorderBrush="LightGray"
+                       BorderThickness="2"
+                       CornerRadius="10"
+                       FontSize="14"
+                       VerticalContentAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4">
+              <TextBlock Text="Cargo" FontSize="13" Foreground="#405571"/>
+              <ComboBox ItemsSource="{Binding Ranks}"
+                        SelectedItem="{Binding SelectedRank}"
+                        Height="42"
+                        HorizontalAlignment="Stretch"
+                        CornerRadius="10"/>
+            </StackPanel>
+          </Grid>
 
-            <!--Email-->
-            <TextBlock Text="Correo Electronico" 
-                        Margin="0,20,0,0" FontSize="15"/>
+          <StackPanel Spacing="4">
+            <TextBlock Text="Correo electrónico" FontSize="13" Foreground="#405571"/>
             <TextBox Text="{Binding Email}"
-                      Width="250"
-                      Height="35"
-                      PlaceholderText="EJ: ejmplo@gmail.com"
-                      BorderBrush="LightGray"
-                      BorderThickness="1.5"
-                      Margin="0,5,0,0"
-                      CornerRadius="20"
-                      HorizontalAlignment="Left"/>
-
-            <!--contraseña-->
-            <TextBlock Text="Escribe Contraseña" Margin="0,20,0,0"
-                        FontSize="15"/>
-            <TextBox Text="{Binding Password}"
-                     Width="250"
-                     Height="35"
-                     PlaceholderText="Escribe tu Contraseña"
+                     Height="42"
+                     PlaceholderText="Ej.: ejemplo@gmail.com"
                      BorderBrush="LightGray"
-                     BorderThickness="1.5"
-                     Margin="0,5,0,0"
-                     PasswordChar="*"
-                     CornerRadius="20"
-                     HorizontalAlignment="Left"/>
+                     BorderThickness="2"
+                     CornerRadius="10"
+                     FontSize="14"
+                     VerticalContentAlignment="Center"/>
+          </StackPanel>
 
-            <!--confirmar contraseña-->
-            <TextBlock Text="Confirmar Contraseña" Margin="0,20,0,0"
-                        FontSize="15"/>
-            <TextBox Text="{Binding ConfirmPassword}"
-                     Width="250"
-                     Height="35"
-                     PlaceholderText="Repite la Contraseña"
-                     BorderBrush="LightGray"
-                     BorderThickness="1.5"
-                     Margin="0,5,0,0"
-                     PasswordChar="*"
-                     CornerRadius="20"
-                     HorizontalAlignment="Left"/>
+          <!-- Las dos contraseñas usan el mismo ancho -->
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <StackPanel Grid.Column="0" Spacing="4">
+              <TextBlock Text="Contraseña" FontSize="13" Foreground="#405571"/>
+              <TextBox Text="{Binding Password}"
+                       HorizontalAlignment="Stretch"
+                       Height="42"
+                       PlaceholderText="Contraseña"
+                       BorderBrush="LightGray"
+                       BorderThickness="2"
+                       PasswordChar="●"
+                       CornerRadius="10"
+                       FontSize="14"
+                       VerticalContentAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4">
+              <TextBlock Text="Confirmar contraseña" FontSize="13" Foreground="#405571"/>
+              <TextBox Text="{Binding ConfirmPassword}"
+                       HorizontalAlignment="Stretch"
+                       Height="42"
+                       PlaceholderText="Repite la contraseña"
+                       BorderBrush="LightGray"
+                       BorderThickness="2"
+                       PasswordChar="●"
+                       CornerRadius="10"
+                       FontSize="14"
+                       VerticalContentAlignment="Center"/>
+            </StackPanel>
+          </Grid>
 
-            <!--rango-->
-            <TextBlock Text="Cargo" FontSize="15" 
-                        Margin="0,20,0,0"/>
-            <ComboBox ItemsSource="{Binding Ranks}"
-                      SelectedItem="{Binding SelectedRank}"
-                      Width="250"
-                      Height="35"
-                      HorizontalAlignment="Stretch"
-                      Margin="0,5,0,0"
-                      CornerRadius="20"
-                      />
-
-            <!--boton de registrarse-->
+          <!-- Botón principal para enviar el registro -->
+          <Border Height="45"
+                  Margin="0,4,0,0"
+                  CornerRadius="20"
+                  Background="#3051C9"
+                  BoxShadow="0 4 12 0 #3B3B3B">
             <Button Content="Registrarse"
                     Command="{Binding RegisterCommand}"
-                    Width="250"
-                    Height="35"
-                    HorizontalAlignment="Center"
-                    HorizontalContentAlignment="Center"
-                    Margin="0,20,0,0"
-                    Padding="10"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
                     Foreground="White"
-                    CornerRadius="20"/>
-
-                <StackPanel  HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,10">
-                    <TextBlock Text="© 2026 MULCRIOMET, C.A.&#x0A;Todos los derechos reservados."
-                               HorizontalAlignment="Center"
-                               FontWeight="500"
-                               FontSize="12"
-                               TextAlignment="Center"
-                               Margin="0,0,0,10"
-                               Foreground="Black"/>
-                    <TextBlock Text="Sistema de Gestión Interna"
-                               HorizontalAlignment="Center"
-                               FontWeight="500"
-                               FontSize="12"
-                               TextAlignment="Center"
-                               Foreground="Gray"/>
-                </StackPanel>                
+                    FontSize="17"
+                    FontWeight="Medium"
+                    Padding="0"
+                    BorderThickness="0"
+                    CornerRadius="20"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"/>
+          </Border>
         </StackPanel>
+      </Border>
     </ScrollViewer>
+  </Grid>
 </UserControl>
