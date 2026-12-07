@@ -64,7 +64,7 @@ public partial class MainViewModel : ViewModelBase
 
     private void ShowQuotationForm()
     {
-        IsDashboardVisible = false;
+        IsDashboardVisible = true;
         IsQuotationFormVisible = true;
     }
 

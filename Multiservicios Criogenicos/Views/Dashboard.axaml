@@ -4,6 +4,7 @@
              x:Class="Multiservicios_Criogenicos.Views.Dashboard"
              x:DataType="vm:DashboardViewModel"
              x:CompileBindings="True">
+  <!-- Menú lateral y contenido principal del panel -->
   <Grid ColumnDefinitions="230,*" Background="#F3F6FB">
     <Border Grid.Column="0" Background="#142747">
       <Grid RowDefinitions="Auto,*,Auto" Margin="20,24">
@@ -66,6 +67,7 @@
       </Grid>
     </Border>
 
+    <!-- Barra superior y lista de cotizaciones -->
     <Grid Grid.Column="1" RowDefinitions="70,*">
       <Border Grid.Row="0" Background="White" BorderBrush="#E5EAF2" BorderThickness="0,0,0,1">
         <Grid ColumnDefinitions="*,Auto" Margin="30,0">
@@ -88,84 +90,41 @@
       </Border>
 
       <ScrollViewer Grid.Row="1">
-        <StackPanel Margin="34,30" Spacing="24">
-          <StackPanel Spacing="6">
-            <TextBlock Text="Tu espacio de trabajo"
+        <StackPanel Margin="34,30" Spacing="20">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="Cotizaciones"
                        Foreground="#1B2F4D"
                        FontSize="28"
-                       FontWeight="Bold"/>
-            <TextBlock Text="Todo lo que necesitas para comenzar a preparar cotizaciones."
-                       Foreground="#718096"
-                       FontSize="14"/>
-          </StackPanel>
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+            <Button Grid.Column="1"
+                    Content="＋ Nueva"
+                    Command="{Binding OpenQuotationCommand}"
+                    Height="42"
+                    Padding="18,0"
+                    Background="#4268E8"
+                    Foreground="White"
+                    FontSize="14"
+                    FontWeight="SemiBold"
+                    CornerRadius="10"
+                    BorderThickness="0"/>
+          </Grid>
 
-          <Border CornerRadius="20" Background="#1B3154" Padding="28">
-            <Grid ColumnDefinitions="*,210" ColumnSpacing="20">
-              <StackPanel VerticalAlignment="Center" Spacing="14">
-                <Border Background="#2A4165" CornerRadius="12" Padding="10,5" HorizontalAlignment="Left">
-                  <TextBlock Text="COTIZACIONES"
-                             Foreground="#C5D5F5"
-                             FontSize="10"
-                             FontWeight="Bold"
-                             LetterSpacing="1"/>
-                </Border>
-                <TextBlock Text="Prepara tu&#x0a;próxima cotización"
-                           Foreground="White"
-                           FontSize="27"
-                           FontWeight="Bold"
-                           LineHeight="32"/>
-                <TextBlock Text="Crea propuestas claras para tus clientes y organiza el trabajo de tu equipo."
-                           Foreground="#C1CCDD"
-                           FontSize="13"
-                           TextWrapping="Wrap"
-                           MaxWidth="390"/>
-                <Button Content="Generar cotización"
-                        Command="{Binding OpenQuotationCommand}"
-                        Width="205"
-                        Height="44"
-                        HorizontalAlignment="Left"
-                        Background="#4268E8"
-                        Foreground="White"
-                        FontSize="14"
-                        FontWeight="SemiBold"
-                        CornerRadius="10"
-                        BorderThickness="0"
-                        Margin="0,6,0,0"/>
-              </StackPanel>
-
-              <Border Grid.Column="1"
-                      CornerRadius="16"
-                      Background="#243C62"
-                      Padding="18"
-                      VerticalAlignment="Center">
-                <StackPanel Spacing="14">
-                  <Grid ColumnDefinitions="*,Auto">
-                    <TextBlock Text="MULCRIOMET"
-                               Foreground="#D8E2F3"
-                               FontSize="10"
-                               FontWeight="Bold"
-                               LetterSpacing="1"/>
-                    <Border Grid.Column="1" Background="#4268E8" CornerRadius="8" Padding="7,4">
-                      <TextBlock Text="NUEVA" Foreground="White" FontSize="8" FontWeight="Bold"/>
-                    </Border>
-                  </Grid>
-                  <Border Background="#F7F9FC" CornerRadius="10" Padding="12">
-                    <StackPanel Spacing="9">
-                      <TextBlock Text="COTIZACIÓN"
-                                 Foreground="#263A58"
-                                 FontSize="11"
-                                 FontWeight="Bold"/>
-                      <Border Height="5" CornerRadius="3" Background="#DCE3EF"/>
-                      <Border Height="5" Width="92" HorizontalAlignment="Left" CornerRadius="3" Background="#DCE3EF"/>
-                      <Border Height="1" Background="#E5EAF2" Margin="0,3"/>
-                      <Grid ColumnDefinitions="*,Auto">
-                        <TextBlock Text="Total" Foreground="#728198" FontSize="10"/>
-                        <TextBlock Grid.Column="1" Text="—" Foreground="#263A58" FontSize="11" FontWeight="Bold"/>
-                      </Grid>
-                    </StackPanel>
-                  </Border>
-                </StackPanel>
-              </Border>
+          <Border Background="White"
+                  BorderBrush="#E5EAF2"
+                  BorderThickness="1"
+                  CornerRadius="12"
+                  Padding="12">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+              <TextBlock Text="🔍"
+                         FontSize="17"
+                         VerticalAlignment="Center"/>
+              <TextBox Grid.Column="1"
+                       PlaceholderText="Buscar por ID o empresa"
+                       BorderThickness="0"
+                       Background="Transparent"
+                       FontSize="14"
+                       VerticalContentAlignment="Center"/>
             </Grid>
           </Border>
 
@@ -173,26 +132,32 @@
                   BorderBrush="#E5EAF2"
                   BorderThickness="1"
                   CornerRadius="16"
-                  Padding="22">
-            <Grid ColumnDefinitions="48,*" ColumnSpacing="14">
-              <Border Width="42" Height="42" CornerRadius="12" Background="#EEF2FF">
-                <TextBlock Text="+"
-                           Foreground="#4268E8"
-                           FontSize="24"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"/>
-              </Border>
-              <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
-                <TextBlock Text="Un buen comienzo"
-                           Foreground="#203451"
-                           FontSize="14"
+                  Padding="20">
+            <StackPanel Spacing="14">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Lista de cotizaciones"
+                           Foreground="#1B2F4D"
+                           FontSize="16"
                            FontWeight="SemiBold"/>
-                <TextBlock Text="Este panel podrá crecer con nuevas herramientas y opciones según las necesidades de cada rol."
-                           Foreground="#718096"
+                <TextBlock Grid.Column="1"
+                           Text="ID     Empresa"
+                           Foreground="#8290A5"
                            FontSize="12"
-                           TextWrapping="Wrap"/>
+                           VerticalAlignment="Center"/>
+              </Grid>
+              <Border Height="1" Background="#E5EAF2"/>
+              <StackPanel HorizontalAlignment="Center" Margin="0,28,0,28" Spacing="6">
+                <TextBlock Text="Aún no hay cotizaciones"
+                           HorizontalAlignment="Center"
+                           Foreground="#405571"
+                           FontSize="16"
+                           FontWeight="SemiBold"/>
+                <TextBlock Text="Las cotizaciones aparecerán aquí"
+                           HorizontalAlignment="Center"
+                           Foreground="#8290A5"
+                           FontSize="13"/>
               </StackPanel>
-            </Grid>
+            </StackPanel>
           </Border>
         </StackPanel>
       </ScrollViewer>
