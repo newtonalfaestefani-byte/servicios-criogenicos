@@ -159,7 +159,7 @@
                      FontSize="11"
                      Foreground="#405571"
                      VerticalAlignment="Center"/>
-          <TextBlock Text="Sistema de Gestión Interna"
+          <TextBlock Text="Sistema de Gestión Interna · ER / RJ"
                      FontSize="11"
                      Foreground="#8290A5"
                      VerticalAlignment="Center"/>
