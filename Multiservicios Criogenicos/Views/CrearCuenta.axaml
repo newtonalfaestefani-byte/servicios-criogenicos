@@ -36,6 +36,19 @@
                        TextWrapping="Wrap"/>
           </StackPanel>
 
+<<<<<<< HEAD
+            <!--nombre completo-->
+            <TextBlock Text="Nombre Completo" FontSize="15"/>
+            <TextBox Text="{Binding FullName}"
+                     Width="250"
+                     Height="35"
+                     PlaceholderText="ej: Juan Perez"
+                     BorderBrush="LightGray"
+                     BorderThickness="1.5"
+                     Margin="0,5,0,0"
+                     CornerRadius="20"
+                     HorizontalAlignment="Left"/>
+=======
           <!-- Nombre y cargo van juntos para aprovechar el espacio -->
           <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
             <StackPanel Grid.Column="0" Spacing="4">
@@ -58,6 +71,7 @@
                         CornerRadius="10"/>
             </StackPanel>
           </Grid>
+>>>>>>> 5fba312db0a0af4a17ef0a09adb9f72284b0c1ad
 
           <StackPanel Spacing="4">
             <TextBlock Text="Correo electrónico" FontSize="13" Foreground="#405571"/>
@@ -101,6 +115,46 @@
             </StackPanel>
           </Grid>
 
+<<<<<<< HEAD
+            <!--rango-->
+            <TextBlock Text="Rango" FontSize="15" 
+                        Margin="0,20,0,0"/>
+            <ComboBox ItemsSource="{Binding Ranks}"
+                      SelectedItem="{Binding SelectedRank}"
+                      Width="250"
+                      Height="35"
+                      HorizontalAlignment="Left"
+                      Margin="0,5,0,0"
+                      CornerRadius="20"
+                      />
+
+            <!--boton de registrarse-->
+            <Button Content="Registrarse"
+                    Command="{Binding RegisterCommand}"
+                    Width="250"
+                    HorizontalAlignment="Center"
+                    HorizontalContentAlignment="Center"
+                    Margin="0,20,0,20"
+                    Padding="10"
+                    Background="#2AA6BF"
+                    CornerRadius="20"/>
+
+                <StackPanel  HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,10">
+                    <TextBlock Text="© 2026 MULCRIOMET, C.A.&#x0A;Todos los derechos reservados."
+                               HorizontalAlignment="Center"
+                               FontWeight="500"
+                               FontSize="12"
+                               TextAlignment="Center"
+                               Margin="0,0,0,10"
+                               Foreground="Black"/>
+                    <TextBlock Text="Sistema de Gestión Interna"
+                               HorizontalAlignment="Center"
+                               FontWeight="500"
+                               FontSize="12"
+                               TextAlignment="Center"
+                               Foreground="Gray"/>
+                </StackPanel>                
+=======
           <!-- Botón principal para enviar el registro -->
           <Border Height="45"
                   Margin="0,4,0,0"
@@ -120,6 +174,7 @@
                     HorizontalContentAlignment="Center"
                     VerticalContentAlignment="Center"/>
           </Border>
+>>>>>>> 5fba312db0a0af4a17ef0a09adb9f72284b0c1ad
         </StackPanel>
       </Border>
     </ScrollViewer>
