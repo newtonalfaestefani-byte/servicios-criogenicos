@@ -18,18 +18,20 @@
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <Grid>
-      <Grid ColumnDefinitions="*,*"
+    <Grid RowDefinitions="*,Auto">
+      <!-- Pantallas de acceso, panel y formulario -->
+      <Grid Grid.Row="0"
+            ColumnDefinitions="*,*"
             IsVisible="{Binding IsAuthenticationVisible}">
 
-        <!--Columna Izquierda-->
+        <!-- Imagen que acompaña el inicio de sesión -->
         <Border Grid.Column="0">
-            <Image Source="/Assets/fondologin.png" Stretch="UniformToFill" />
+            <Image Source="/Assets/fondologin.jpeg" Stretch="UniformToFill" />
         </Border>
-
-        <!--Columna Derecha-->
-        <Border Grid.Column="1" Background="White"> <!--con Background Color de Fondo de la Columna Derecha-->
-            <Grid RowDefinitions="Auto,*"> <!--Aca se definen dos filas dentro de la columna derecha, una para el contenido y una para el pie de la columna-->
+         
+        <!-- Acceso y registro de usuarios -->
+        <Border Grid.Column="1" Background="White">
+            <Grid RowDefinitions="Auto,*">
                 <Grid Grid.RowSpan="2"
                       RowDefinitions="*,Auto"
                       IsVisible="{Binding IsLoginVisible}">
@@ -72,20 +74,21 @@
                                 Height="45"
                                 Margin="0,10,0,5"
                                 CornerRadius="20"
+                                Background="#3051C9"
                                 BoxShadow="0 4 12 0 #3B3B3B">
-                            <Button Background="#3051C9"
-                                    BorderThickness="0"
-                                    Padding="0"
-                                    Width="330"
-                                    Height="45"
-                                    Content="Ingresar"
+                            <Button Content="Ingresar"
                                     Command="{Binding EnterDashboardCommand}"
-                                    FontWeight="Medium"
-                                    CornerRadius="20"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Background="Transparent"
                                     Foreground="White"
-                                    VerticalContentAlignment="Center"
+                                    FontSize="17"
+                                    FontWeight="Medium"
+                                    Padding="0"
+                                    BorderThickness="0"
+                                    CornerRadius="20"
                                     HorizontalContentAlignment="Center"
-                                    FontSize="19"/>
+                                    VerticalContentAlignment="Center"/>
                         </Border>
                         <Grid ColumnDefinitions="*,*">
                             <Button Grid.Column="0"
@@ -113,31 +116,14 @@
                                     HorizontalContentAlignment="Center"/>
                         </Grid>
                     </StackPanel>
-                    <StackPanel Grid.Row="1"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Bottom"
-                                Margin="0,0,0,10">
-                        <TextBlock Text="© 2026 MULCRIOMET, C.A.&#x0A;Todos los derechos reservados."
-                                   HorizontalAlignment="Center"
-                                   FontWeight="500"
-                                   FontSize="12"
-                                   TextAlignment="Center"
-                                   Margin="0,0,0,10"
-                                   Foreground="Black"/>
-                        <TextBlock Text="Sistema de Gestión Interna"
-                                   HorizontalAlignment="Center"
-                                   FontWeight="500"
-                                   FontSize="12"
-                                   TextAlignment="Center"
-                                   Foreground="Gray"/>
-                    </StackPanel>
                 </Grid>
                 <Button Grid.Row="0"
-                        Content="← Volver al inicio de sesión"
+                        Content="←"
                         Command="{Binding ShowLoginCommand}"
                         IsVisible="{Binding IsRegistrationVisible}"
                         HorizontalAlignment="Left"
                         VerticalAlignment="Center"
+                        FontSize="30"
                         Margin="20,10"
                         Background="Transparent"
                         Foreground="#2AA6BF"/>
@@ -148,13 +134,38 @@
         </Border>
       </Grid>
 
-      <Grid IsVisible="{Binding IsDashboardVisible}">
+      <!-- El menú y el encabezado del panel siguen visibles al abrir el formulario -->
+      <Grid Grid.Row="0" IsVisible="{Binding IsDashboardVisible}">
         <views:Dashboard DataContext="{Binding Dashboard}"/>
       </Grid>
 
-      <Grid IsVisible="{Binding IsQuotationFormVisible}">
+      <!-- El formulario ocupa el área central y deja libre el pie -->
+      <Grid Grid.Row="0"
+            IsVisible="{Binding IsQuotationFormVisible}"
+            Margin="230,70,0,0">
         <views:Form DataContext="{Binding QuotationForm}"/>
       </Grid>
+
+      <!-- Pie común para todas las pantallas -->
+      <Border Grid.Row="1"
+              Background="White"
+              BorderBrush="#E5EAF2"
+              BorderThickness="0,1,0,0"
+              Padding="12,6">
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="12">
+          <TextBlock Text="© 2026 MULCRIOMET, C.A. · Todos los derechos reservados."
+                     FontSize="11"
+                     Foreground="#405571"
+                     VerticalAlignment="Center"/>
+          <TextBlock Text="Sistema de Gestión Interna · ER / RJ"
+                     FontSize="11"
+                     Foreground="#8290A5"
+                     VerticalAlignment="Center"/>
+        </StackPanel>
+      </Border>
     </Grid>
 
 </Window>

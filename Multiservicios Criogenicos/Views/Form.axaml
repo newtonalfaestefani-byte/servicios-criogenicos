@@ -4,11 +4,13 @@
              x:Class="Multiservicios_Criogenicos.Views.Form"
              x:DataType="vm:QuotationFormViewModel"
              x:CompileBindings="True">
+  <!-- Encabezado y contenido desplazable de la cotización -->
   <Grid RowDefinitions="Auto,*" Background="#F3F6FB">
     <Border Grid.Row="0" Background="White" BorderBrush="#E5EAF2" BorderThickness="0,0,0,1">
       <Grid ColumnDefinitions="*,Auto" Margin="30,16">
         <StackPanel Spacing="4">
-          <Button Content="← Volver al panel"
+          <Button Content="←"
+                  FontSize="30"
                   Command="{Binding ReturnToDashboardCommand}"
                   HorizontalAlignment="Left"
                   Background="Transparent"
@@ -18,28 +20,27 @@
                      Foreground="#1B2F4D"
                      FontSize="24"
                      FontWeight="Bold"/>
-          <TextBlock Text="Completa los datos siguiendo el formato de la empresa."
+          <TextBlock Text="ID: Se asignará automáticamente"
                      Foreground="#718096"
                      FontSize="13"/>
         </StackPanel>
         <Button Grid.Column="1"
-                HorizontalContentAlignment="Center"
-                VerticalContentAlignment="Center"
-                Content="Exportar a PDF"
-                Width="155"
+                Content="💾"
+                Width="48"
                 Height="42"
                 VerticalAlignment="Center"
                 Background="#4268E8"
                 Foreground="White"
-                FontSize="13"
-                FontWeight="SemiBold"
+                FontSize="20"
                 CornerRadius="9"
-                BorderThickness="0"/>
+                BorderThickness="0"
+                ToolTip.Tip="Guardar"/>
       </Grid>
     </Border>
 
     <ScrollViewer Grid.Row="1">
       <StackPanel Margin="30,24" Spacing="18" MaxWidth="900" HorizontalAlignment="Center">
+        <!-- Datos de la empresa que emite la cotización -->
         <Border Background="White"
                 BorderBrush="#E5EAF2"
                 BorderThickness="1"
@@ -76,6 +77,7 @@
           </Grid>
         </Border>
 
+        <!-- Datos principales de la cotización -->
         <Border Background="White"
                 BorderBrush="#E5EAF2"
                 BorderThickness="1"
@@ -115,32 +117,54 @@
           </StackPanel>
         </Border>
 
+        <!-- Conceptos y valores de los materiales y trabajos -->
         <Border Background="White"
                 BorderBrush="#E5EAF2"
                 BorderThickness="1"
                 CornerRadius="14"
                 Padding="22">
           <StackPanel Spacing="12">
-            <TextBlock Text="SUMINISTRO DE MATERIALES Y TRABAJOS"
-                       Foreground="#1B2F4D"
-                       FontSize="16"
-                       FontWeight="Bold"/>
-            <TextBox Text="{Binding MaterialsAndWork}"
-                     PlaceholderText="Escribe los materiales, suministros y trabajos a realizar. Puedes separar cada concepto en una línea."
-                     MinHeight="190"
-                     AcceptsReturn="True"
-                     TextWrapping="Wrap"
-                     VerticalContentAlignment="Top"/>
-            <Border Height="1" Background="#E5EAF2" Margin="0,2"/>
             <Grid ColumnDefinitions="*,Auto">
-              <TextBlock Text="MONTO TOTAL"
+              <TextBlock Text="MATERIALES Y TRABAJOS"
                          Foreground="#1B2F4D"
-                         FontSize="13"
+                         FontSize="16"
+                         FontWeight="Bold"
+                         VerticalAlignment="Center"/>
+              <Button Grid.Column="1"
+                      Content="+"
+                      Width="36"
+                      Height="36"
+                      Background="#4268E8"
+                      Foreground="White"
+                      FontSize="22"
+                      FontWeight="SemiBold"
+                      CornerRadius="9"
+                      BorderThickness="0"
+                      ToolTip.Tip="Agregar concepto"/>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,180" ColumnSpacing="14">
+              <TextBlock Text="Concepto" Foreground="#718096" FontSize="12" FontWeight="SemiBold"/>
+              <TextBlock Grid.Column="1" Text="Valor" Foreground="#718096" FontSize="12" FontWeight="SemiBold"/>
+            </Grid>
+            <Grid ColumnDefinitions="*,180" ColumnSpacing="14">
+              <TextBox PlaceholderText="Nombre del material o trabajo"
+                       MinHeight="42"/>
+              <TextBox Grid.Column="1"
+                       PlaceholderText="$ 0,00"
+                       MinHeight="42"
+                       HorizontalContentAlignment="Right"/>
+            </Grid>
+
+            <Border Height="1" Background="#E5EAF2" Margin="0,2"/>
+            <Grid ColumnDefinitions="*,180" ColumnSpacing="14">
+              <TextBlock Text="TOTAL"
+                         Foreground="#1B2F4D"
+                         FontSize="14"
                          FontWeight="Bold"
                          VerticalAlignment="Center"/>
               <TextBox Grid.Column="1"
                        Text="{Binding TotalAmount}"
-                       Width="180"
                        MinHeight="42"
                        PlaceholderText="$ 0,00"
                        HorizontalContentAlignment="Right"
@@ -150,6 +174,7 @@
           </StackPanel>
         </Border>
 
+        <!-- Espacio para aclaraciones y atención al cliente -->
         <Grid ColumnDefinitions="*,*" ColumnSpacing="18">
           <Border Background="White"
                   BorderBrush="#E5EAF2"
