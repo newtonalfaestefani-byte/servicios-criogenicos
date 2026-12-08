@@ -26,9 +26,9 @@
 
         <!-- Imagen que acompaña el inicio de sesión -->
         <Border Grid.Column="0">
-            <Image Source="/Assets/fondologin.png" Stretch="UniformToFill" />
+            <Image Source="/Assets/fondologin.jpeg" Stretch="UniformToFill" />
         </Border>
-
+         
         <!-- Acceso y registro de usuarios -->
         <Border Grid.Column="1" Background="White">
             <Grid RowDefinitions="Auto,*">
@@ -118,11 +118,12 @@
                     </StackPanel>
                 </Grid>
                 <Button Grid.Row="0"
-                        Content="← Volver al inicio de sesión"
+                        Content="←"
                         Command="{Binding ShowLoginCommand}"
                         IsVisible="{Binding IsRegistrationVisible}"
                         HorizontalAlignment="Left"
                         VerticalAlignment="Center"
+                        FontSize="30"
                         Margin="20,10"
                         Background="Transparent"
                         Foreground="#2AA6BF"/>
