@@ -157,11 +157,11 @@
                     VerticalAlignment="Center"
                     Spacing="12">
           <TextBlock Text="© 2026 MULCRIOMET, C.A. · Todos los derechos reservados."
-                     FontSize="11"
+                     FontSize="15"
                      Foreground="#405571"
                      VerticalAlignment="Center"/>
           <TextBlock Text="Sistema de Gestión Interna · ER / RJ"
-                     FontSize="11"
+                     FontSize="15"
                      Foreground="#8290A5"
                      VerticalAlignment="Center"/>
         </StackPanel>
